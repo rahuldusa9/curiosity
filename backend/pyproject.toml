@@ -1,0 +1,33 @@
+[project]
+name = "curiosity-backend"
+version = "0.1.0"
+description = "Curiosity personalized knowledge discovery backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.6,<1.0.0",
+    "uvicorn[standard]>=0.34.0,<1.0.0",
+    "pydantic>=2.10.4,<3.0.0",
+    "pydantic-settings>=2.7.0,<3.0.0",
+    "pymongo>=4.10.1,<5.0.0",
+    "httpx>=0.28.1,<1.0.0",
+    "numpy>=2.2.0,<3.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "scikit-learn>=1.6.0,<2.0.0",
+]
+dev = [
+    "pytest>=8.3.4,<9.0.0",
+    "pytest-asyncio>=0.25.0,<1.0.0",
+    "scikit-learn>=1.6.0,<2.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["ai*", "ml*", "routes*", "schemas*", "database*", "security*", "services*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]
